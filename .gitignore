@@ -1,0 +1,10 @@
+/target
+
+# Puzzle input is tied to your personal AoC account — keep it out of git.
+/input/*
+!/input/2025/
+!/input/2026/
+/input/2025/*
+/input/2026/*
+!/input/2025/.gitkeep
+!/input/2026/.gitkeep

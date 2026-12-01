@@ -1,0 +1,27 @@
+mod y2025;
+mod y2026;
+
+fn main() {
+    // `args[0]` is the program name; the following are the arguments we pass
+    // after `--`, e.g. `cargo run -- 2026 1`.
+    let args: Vec<String> = std::env::args().collect();
+
+    // `.get()` returns an Option (None if out of bounds), so missing args
+    // fall back to a default instead of panicking on indexing.
+    let year: u32 = args
+        .get(1)
+        .map(|s| s.parse().expect("pass a valid year, e.g. `cargo run -- 2026 1`"))
+        .unwrap_or(2026);
+
+    let day: u32 = args
+        .get(2)
+        .map(|s| s.parse().expect("pass a valid day, e.g. `cargo run -- 2026 1`"))
+        .unwrap_or(1);
+
+    // `match` on a tuple: every (year, day) combination is one case.
+    match (year, day) {
+        (2025, 1) => y2025::day01::run(),
+        (2026, 1) => y2026::day01::run(),
+        _ => println!("Day {year}-{day} isn't implemented yet."),
+    }
+}
