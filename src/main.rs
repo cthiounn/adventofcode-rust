@@ -21,7 +21,9 @@ fn main() {
     // `match` on a tuple: every (year, day) combination is one case.
     match (year, day) {
         (2025, 1) => y2025::day01::run(),
+        (2025, 2) => y2025::day02::run(),
         (2026, 1) => y2026::day01::run(),
+        (2026, 2) => y2026::day02::run(),
         _ => println!("Day {year}-{day} isn't implemented yet."),
     }
 }
