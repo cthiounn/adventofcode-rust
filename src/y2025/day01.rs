@@ -1,7 +1,4 @@
-use std::fs;
-
-// Relative to where you run cargo from (the `aoc/` folder).
-const INPUT: &str = "input/2025/day01.txt";
+use crate::common;
 
 /// Floor division: quotient rounded down (toward -infinity).
 ///
@@ -61,7 +58,7 @@ fn ceil_div(a: i64, b: i64) -> i64 {
 fn count_zero_visits(rotations: &[&str], count_crossings: bool) -> u32 {
     // `mut` = mutable (reassignable). Without it, `let pos = 50;` would be
     // immutable and reassigning would be a compile error.
-    let mut pos: i64 = 50;  // dial starts at 50; unbounded, can go past 99 or below 0
+    let mut pos: i64 = 50; // dial starts at 50; unbounded, can go past 99 or below 0
     let mut count: u32 = 0; // how many times we visit 0
 
     for line in rotations {
@@ -110,14 +107,8 @@ fn count_zero_visits(rotations: &[&str], count_crossings: bool) -> u32 {
 }
 
 pub fn run() {
-    // Read the whole input file into a String.
-    let data = fs::read_to_string(INPUT).expect("could not read input file");
-
-    // Collect the non-blank lines into a Vec<&str>.
-    let rotations: Vec<&str> = data
-        .lines()
-        .filter(|l| !l.trim().is_empty())
-        .collect();
+    let data = common::read_input(2025, 1);
+    let rotations = common::non_empty_lines(&data);
 
     let part1 = count_zero_visits(&rotations, false);
     let part2 = count_zero_visits(&rotations, true);
@@ -133,8 +124,7 @@ mod tests {
     /// part 2 tests. Lives in `mod tests` (cfg(test)) so it is not
     /// compiled into the normal binary.
     const PUZZLE_EXAMPLE: &[&str] = &[
-        "L68", "L30", "R48", "L5", "R60",
-        "L55", "L1", "L99", "R14", "L82",
+        "L68", "L30", "R48", "L5", "R60", "L55", "L1", "L99", "R14", "L82",
     ];
 
     #[test]

@@ -1,5 +1,25 @@
+mod common;
 mod y2025;
 mod y2026;
+
+/// Dispatch macro: one line per implemented day.
+///
+/// Add a new day by adding one entry — the `::run()` call is generated:
+/// ```ignore
+/// dispatch_days!(year, day;
+///     (2025, 1) => y2025::day01::run,
+///     (2025, 2) => y2025::day02::run,
+///     (2026, 3) => y2026::day03::run,  // ← new day, just add this line
+/// );
+/// ```
+macro_rules! dispatch_days {
+    ($year:expr, $day:expr; $( ($y:expr, $d:expr) => $run:path ),* $(,)?) => {
+        match ($year, $day) {
+            $( ($y, $d) => $run(), )*
+            _ => println!("Day {}-{} isn't implemented yet.", $year, $day),
+        }
+    };
+}
 
 fn main() {
     // `args[0]` is the program name; the following are the arguments we pass
@@ -10,20 +30,24 @@ fn main() {
     // fall back to a default instead of panicking on indexing.
     let year: u32 = args
         .get(1)
-        .map(|s| s.parse().expect("pass a valid year, e.g. `cargo run -- 2026 1`"))
+        .map(|s| {
+            s.parse()
+                .expect("pass a valid year, e.g. `cargo run -- 2026 1`")
+        })
         .unwrap_or(2026);
 
     let day: u32 = args
         .get(2)
-        .map(|s| s.parse().expect("pass a valid day, e.g. `cargo run -- 2026 1`"))
+        .map(|s| {
+            s.parse()
+                .expect("pass a valid day, e.g. `cargo run -- 2026 1`")
+        })
         .unwrap_or(1);
 
-    // `match` on a tuple: every (year, day) combination is one case.
-    match (year, day) {
-        (2025, 1) => y2025::day01::run(),
-        (2025, 2) => y2025::day02::run(),
-        (2026, 1) => y2026::day01::run(),
-        (2026, 2) => y2026::day02::run(),
-        _ => println!("Day {year}-{day} isn't implemented yet."),
-    }
+    dispatch_days!(year, day;
+        (2025, 1) => y2025::day01::run,
+        (2025, 2) => y2025::day02::run,
+        (2026, 1) => y2026::day01::run,
+        (2026, 2) => y2026::day02::run,
+    );
 }

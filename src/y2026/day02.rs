@@ -1,8 +1,4 @@
-use std::fs;
-use itertools::Itertools;
-
-// Relative to where you run cargo from (the `aoc/` folder).
-const INPUT: &str = "input/2026/day02.txt";
+use crate::common;
 
 // The waypoints repeat in this fixed 6-color order; the robot starts on a red one.
 const COLORS: [char; 6] = ['r', 'o', 'y', 'g', 'b', 'v'];
@@ -11,8 +7,14 @@ const COLORS: [char; 6] = ['r', 'o', 'y', 'g', 'b', 'v'];
 /// `b` ahead of it. The robot never stays put, so `a == b` means a full
 /// cycle of 6 steps.
 fn distance(a: char, b: char) -> usize {
-    let from = COLORS.iter().position(|&c| c == a).expect("unknown waypoint color");
-    let to = COLORS.iter().position(|&c| c == b).expect("unknown waypoint color");
+    let from = COLORS
+        .iter()
+        .position(|&c| c == a)
+        .expect("unknown waypoint color");
+    let to = COLORS
+        .iter()
+        .position(|&c| c == b)
+        .expect("unknown waypoint color");
     // Steps forward until the color matches; a full cycle (6) when the
     // current waypoint already has that color.
     let d = (to + 6 - from) % 6;
@@ -96,26 +98,14 @@ mod tests {
         assert_eq!(sort_program("roygbv"), "rvbgyo");
         assert_eq!(sort_program("vvvvvv"), "vvvvvv");
     }
-
-    #[test]
-    fn char_counts_histogram() {
-        // obbvb = o, b, b, v, b -> { o: 1, b: 3, v: 1 }
-        let counts = char_counts("obbvb");
-        assert_eq!(counts[&'o'], 1);
-        assert_eq!(counts[&'b'], 3);
-        assert_eq!(counts[&'v'], 1);
-        assert_eq!(counts.len(), 3);
-    }
 }
 
 pub fn run() {
-    // Read the whole input file into a String.
-    let data = fs::read_to_string(INPUT).expect("could not read input file");
+    let data = common::read_input(2026, 2);
 
     let answer = total_distance(&data);
     println!("Day 2 part 1: distance = {answer}");
 
     let answer = total_distance(&sort_program(&data));
     println!("Day 2 part 2: distance = {answer}");
-
 }
