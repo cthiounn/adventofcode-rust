@@ -1,12 +1,12 @@
 use crate::common;
 use itertools::Itertools;
 
-/// L'ordre dans lequel on extrait le top 3.
+/// The order in which the top-3 numbers are extracted.
 #[derive(Debug, Clone, Copy)]
 enum Order {
-    /// Les nombres les plus fréquents d'abord (part 1).
+    /// Most frequent numbers first (part 1).
     MostCommon,
-    /// Les nombres les moins fréquents d'abord (part 2).
+    /// Least frequent numbers first (part 2).
     LeastCommon,
 }
 
@@ -55,11 +55,11 @@ mod tests {
 
 pub fn run() {
     let data = common::read_input(2026, 1);
-    let counts = common::non_empty_lines(&data);
+    let lines = common::non_empty_lines(&data);
 
-    let answer = top3_product(&counts, Order::MostCommon);
-    println!("Day 1 part 1: password = {answer}");
+    let answer = top3_product(&lines, Order::MostCommon);
+    common::report(1, 1, "password", answer);
 
-    let answer = top3_product(&counts, Order::LeastCommon);
-    println!("Day 1 part 2: password = {answer}");
+    let answer = top3_product(&lines, Order::LeastCommon);
+    common::report(1, 2, "password", answer);
 }

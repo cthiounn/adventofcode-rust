@@ -104,8 +104,8 @@ pub fn run() {
     let data = common::read_input(2026, 2);
 
     let answer = total_distance(&data);
-    println!("Day 2 part 1: distance = {answer}");
+    common::report(2, 1, "distance", answer);
 
     let answer = total_distance(&sort_program(&data));
-    println!("Day 2 part 2: distance = {answer}");
+    common::report(2, 2, "distance", answer);
 }

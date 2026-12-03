@@ -79,10 +79,10 @@ pub fn run() {
     let ranges = parse_ranges(line);
 
     let part1 = sum_invalid(&ranges, is_invalid_p1);
-    println!("Day 2 part 1: password = {part1}");
+    common::report(2, 1, "password", part1);
 
     let part2 = sum_invalid(&ranges, is_invalid_p2);
-    println!("Day 2 part 2: password = {part2}");
+    common::report(2, 2, "password", part2);
 }
 
 #[cfg(test)]

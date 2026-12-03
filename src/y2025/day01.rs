@@ -112,8 +112,8 @@ pub fn run() {
 
     let part1 = count_zero_visits(&rotations, false);
     let part2 = count_zero_visits(&rotations, true);
-    println!("Day 1 part 1: password = {part1}");
-    println!("Day 1 part 2: password = {part2}");
+    common::report(1, 1, "password", part1);
+    common::report(1, 2, "password", part2);
 }
 
 #[cfg(test)]
